@@ -1,51 +1,68 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#site-nav');
-function closeMenu() {
-  menuButton?.setAttribute('aria-expanded', 'false');
-  navigation?.classList.remove('is-open');
-}
-menuButton?.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
-});
-navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Mobile menu
+const toggle = $('.menu-toggle');
+const nav = $('.site-nav');
+const setMenu = open => {
+  toggle.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('is-open', open);
+};
+toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+nav?.addEventListener('click', event => event.target.closest('a') && setMenu(false));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menuButton.focus();
+  if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    toggle.focus();
   }
 });
-window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
-  if (event.matches) closeMenu();
-});
-document.querySelectorAll('[data-filter]').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(item => {
-      item.classList.toggle('active', item === button);
-      item.setAttribute('aria-pressed', String(item === button));
-    });
-    let count = 0;
-    document.querySelectorAll('.project-card').forEach(card => {
-      card.hidden = button.dataset.filter !== 'All' && card.dataset.category !== button.dataset.filter;
-      if (!card.hidden) count++;
-    });
-    document.querySelector('[data-filter-status]').textContent = `${count} selected projects shown for ${button.textContent}.`;
-    document.querySelector('.filter-empty').hidden = count > 0;
+
+// Looping clips: play only while visible, never for reduced-motion visitors unless they ask.
+const clips = $$('video[data-loop]');
+const motionButtons = $$('.motion-toggle');
+let motionOn = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible = new Set();
+const syncClips = () => {
+  clips.forEach(v => (motionOn && visible.has(v) ? v.play().catch(() => {}) : v.pause()));
+  motionButtons.forEach(b => { b.textContent = motionOn ? 'Pause videos' : 'Play videos'; });
+};
+if (clips.length) {
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    syncClips();
+  }, { threshold: 0.2 });
+  clips.forEach(v => watcher.observe(v));
+  motionButtons.forEach(b => {
+    b.hidden = false;
+    b.addEventListener('click', () => { motionOn = !motionOn; syncClips(); });
   });
-});
-document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
-const lightbox = document.querySelector('.lightbox');
-document.querySelectorAll('[data-image]').forEach(button => {
-  button.addEventListener('click', () => {
-    lightbox.querySelector('img').src = button.dataset.image;
-    lightbox.querySelector('img').alt = button.dataset.caption;
-    lightbox.querySelector('p').textContent = button.dataset.caption;
-    lightbox.showModal();
+  syncClips();
+}
+
+// Only one course video plays at a time
+const talks = $$('.videos video');
+talks.forEach(v => v.addEventListener('play', () => talks.forEach(o => o !== v && o.pause())));
+
+// Project filters
+const filters = $$('[data-filter]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  let shown = 0;
+  $$('.index a').forEach(row => {
+    row.hidden = button.dataset.filter !== 'all' && !row.dataset.tags.split(' ').includes(button.dataset.filter);
+    if (!row.hidden) shown++;
   });
-});
-lightbox?.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-lightbox?.addEventListener('click', event => {
-  const rect = lightbox.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
-});
+  $('[data-status]').textContent = `${shown} projects shown`;
+}));
+
+// Image viewer
+const box = $('.lightbox');
+$$('[data-image]').forEach(button => button.addEventListener('click', () => {
+  const image = $('img', box);
+  image.src = button.dataset.image;
+  image.alt = button.dataset.caption;
+  $('p', box).textContent = button.dataset.caption;
+  box.showModal();
+}));
+$('.lightbox-close')?.addEventListener('click', () => box.close());
+box?.addEventListener('click', event => event.target === box && box.close());

@@ -1,0 +1,1738 @@
+{
+ "adas": {
+  "title": "STM32 driver-assistance system",
+  "eyebrow": "Embedded / NTI capstone · Design & simulation",
+  "intro": "Layered embedded firmware connecting distance sensing, line detection, motor outputs, warnings, and explicit vehicle operating modes.",
+  "role": "Member of an approximately five-person team that wrote the firmware from scratch. The project reached design and Proteus simulation.",
+  "tech": [
+   "STM32F401",
+   "Embedded C",
+   "UART",
+   "Timers / PWM",
+   "Proteus"
+  ],
+  "context": "NTI capstone · Design & simulation",
+  "problem": [
+   "Explore driver-assistance behavior through sensor inputs, operating-mode logic, and actuator outputs on a constrained embedded controller."
+  ],
+  "approach": [
+   "The source separates register-level drivers, hardware interfaces, and application logic, including GPIO, timers, ultrasonic sensing, IR sensing, LCD output, and motor control.",
+   "An application state machine coordinates operating modes, sensor decisions, and warnings; UART provides a communication interface.",
+   "Proteus models the controller and connected devices. This is simulation work, not a road-tested vehicle or a certified safety system."
+  ],
+  "result": [
+   "Team-written source code and a preserved simulation package. Precise ownership of individual modules is not established, so the case study credits the team implementation."
+  ],
+  "did": [
+   "Contributed as one member of an approximately five-person team.",
+   "Participated in the complete firmware and simulation workflow; original per-file ownership was not recorded.",
+   "Can reproduce and explain the driver, application-state, Proteus, wiring, and integration work represented in the repository."
+  ],
+  "didp": [],
+  "system": [
+   "Application state machine selects stopped, low-speed, and high-speed behavior.",
+   "HC-SR04 input capture estimates obstacle distance; digital IR inputs support line-correction decisions.",
+   "PWM and GPIO outputs control two motor channels while LCD and buzzer states communicate warnings.",
+   "UART constructs a compact telemetry frame for speed and distance data.",
+   "Register-level MCAL modules provide GPIO, clock, SysTick, timer, and interrupt services."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Layered firmware",
+    "The code separates MCU-facing drivers, reusable component interfaces, and application behavior so a state change does not directly manipulate every register."
+   ],
+   [
+    "Decision logic",
+    "Distance bands drive operating modes, while paired IR readings select forward motion, left correction, right correction, or stop behavior."
+   ],
+   [
+    "Simulation boundary",
+    "The controller and peripherals were connected and evaluated in Proteus. The project does not claim physical-road testing or functional-safety compliance."
+   ]
+  ],
+  "evidence": [
+   "Register-level C source and headers.",
+   "STM32 startup, linker, and project metadata.",
+   "Proteus project, exported schematic, and archived simulation binary.",
+   "Architecture, setup, and validation documentation."
+  ],
+  "limits": [
+   "Simulation-only educational capstone.",
+   "No physical vehicle, braking-distance measurement, hardware timing study, or safety certification.",
+   "Individual driver ownership is not assigned without reliable historical records."
+  ],
+  "sources": [
+   [
+    "Architecture notes",
+    "Module layers and execution flow.",
+    "https://github.com/KaremWaledSa/adas-stm32-safety-system/blob/main/docs/ARCHITECTURE.md"
+   ],
+   [
+    "Firmware",
+    "Application code, drivers, startup, and configuration.",
+    "https://github.com/KaremWaledSa/adas-stm32-safety-system/blob/main/firmware/stm32_f401"
+   ],
+   [
+    "Simulation",
+    "Proteus project and schematic evidence.",
+    "https://github.com/KaremWaledSa/adas-stm32-safety-system/blob/main/simulation/proteus"
+   ],
+   [
+    "Validation status",
+    "What has and has not been reproduced.",
+    "https://github.com/KaremWaledSa/adas-stm32-safety-system/blob/main/docs/VALIDATION.md"
+   ]
+  ],
+  "gallery": [
+   [
+    "adas-architecture.png",
+    "Controller, sensor, and actuator architecture from the project material."
+   ]
+  ],
+  "credit": "<p>NTI team capstone. Published source is shared with the team&#39;s permission. Individual driver ownership is not claimed.</p>",
+  "cover": "adas-architecture.png",
+  "repo": "https://github.com/KaremWaledSa/adas-stm32-safety-system"
+ },
+ "ai-fitness-coach": {
+  "title": "AI fitness coach",
+  "eyebrow": "Software / Mobile prototype · Pose analysis",
+  "intro": "On-device pose landmarks, joint-angle analysis, and movement states powering repetition counting and bilingual form feedback.",
+  "role": "Flutter application implementation, pose-detection integration, motion-analysis logic, and iterative testing under the Entropia Studio development account.",
+  "tech": [
+   "Flutter / Dart",
+   "ML Kit",
+   "Joint angles",
+   "State machines",
+   "Text-to-speech"
+  ],
+  "context": "Mobile prototype · Pose analysis",
+  "problem": [
+   "Translate a live camera stream into exercise-specific motion feedback while keeping the analysis local to the device."
+  ],
+  "approach": [
+   "Camera frames feed Google ML Kit pose detection; body landmarks are converted into joint-angle measurements.",
+   "Exercise-specific thresholds, movement states, and cooldowns drive repetition counting and feedback.",
+   "The app combines Arabic/English exercise metadata, voice cues, workout state, and settings. The repository includes tests for pose services and application configuration."
+  ],
+  "result": [
+   "A working mobile prototype and public source code. It is an educational fitness tool, not a clinically validated assessment system."
+  ],
+  "did": [
+   "Implemented the Flutter application structure and camera-driven workout flow.",
+   "Integrated on-device pose detection and converted landmarks into joint-angle features.",
+   "Built exercise-specific state logic, repetition counting, cooldowns, bilingual feedback, and voice cues.",
+   "Added tests around pose services and application configuration."
+  ],
+  "didp": [],
+  "system": [
+   "Camera frames are processed locally by Google ML Kit pose detection.",
+   "Landmark coordinates feed angle calculations for exercise-relevant joints.",
+   "Thresholds and state transitions identify movement phases and completed repetitions.",
+   "Flutter presents counters, feedback, workout state, exercise metadata, settings, and text-to-speech cues."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Geometry",
+    "The application calculates joint angles from landmark triplets and uses those measurements as interpretable features."
+   ],
+   [
+    "Movement state",
+    "Exercise-specific states avoid counting every frame; a repetition requires a valid transition through the expected motion phases."
+   ],
+   [
+    "Feedback",
+    "Bilingual prompts and optional voice cues turn measured posture conditions into immediate user guidance."
+   ]
+  ],
+  "evidence": [
+   "Complete Flutter source tree.",
+   "Pose-analysis service and related tests.",
+   "Exercise metadata, localization, workout state, and application settings."
+  ],
+  "limits": [
+   "Educational fitness prototype, not a medical or clinical assessment product.",
+   "Pose quality depends on camera placement, visibility, and ML Kit landmark confidence."
+  ],
+  "sources": [
+   [
+    "Application source",
+    "Screens, services, models, state, and exercise logic.",
+    "https://github.com/KaremWaledSa/ai-fitness-coach-flutter/blob/main/lib"
+   ],
+   [
+    "Tests",
+    "Automated checks retained with the project.",
+    "https://github.com/KaremWaledSa/ai-fitness-coach-flutter/blob/main/test"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/ai-fitness-coach-flutter"
+ },
+ "assistive-glove": {
+  "title": "Assistive communication glove",
+  "eyebrow": "Embedded / Assistive prototype · Public firmware",
+  "intro": "Tactile buttons or a keypad map basic needs to LCD messages and audio confirmation.",
+  "role": "Arduino input handling, message mapping, and output feedback firmware.",
+  "tech": [
+   "Arduino",
+   "C++",
+   "LCD",
+   "Keypad",
+   "Buzzer"
+  ],
+  "context": "Assistive prototype · Public firmware",
+  "problem": [
+   "Explore a simple physical interface for expressing predefined needs."
+  ],
+  "approach": [
+   "Separate keypad and button variants map inputs to a message table.",
+   "The keypad variant adds a distinct buzzer tone to provide feedback."
+  ],
+  "result": [
+   "Two documented firmware variants. This is an assistive prototype, with no clinical evaluation claimed."
+  ],
+  "did": [
+   "Arduino input handling, message mapping, and output feedback firmware."
+  ],
+  "didp": [],
+  "system": [
+   "Separate keypad and button variants map inputs to a message table.",
+   "The keypad variant adds a distinct buzzer tone to provide feedback."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Two documented firmware variants. This is an assistive prototype, with no clinical evaluation claimed.",
+   "Public repository and documentation are available for inspection."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Repository overview",
+    "Scope, setup, evidence, and project status.",
+    "https://github.com/KaremWaledSa/smart-blind-assist-glove/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/smart-blind-assist-glove"
+ },
+ "bevel-gear-assembly": {
+  "title": "Bevel-gear transmission",
+  "eyebrow": "Mechanical / CAD case study · Power transmission",
+  "intro": "An intersecting-shaft gear assembly exploring orientation, alignment, meshing, and packaging.",
+  "role": "Karem Waled modeled and assembled the mechanism and developed its visual engineering presentation.",
+  "tech": [
+   "SolidWorks",
+   "Gear assemblies",
+   "Mechanical alignment",
+   "CAD"
+  ],
+  "context": "CAD case study · Power transmission",
+  "problem": [
+   "Arrange intersecting shafts and bevel gears so the transmission relationship is mechanically clear and correctly constrained."
+  ],
+  "approach": [
+   "Built the gear and support geometry around the shaft intersection.",
+   "Used assembly constraints and sectional/angled views to inspect alignment and spatial relationships."
+  ],
+  "result": [
+   "A focused CAD study of intersecting-shaft power transmission and assembly layout."
+  ],
+  "did": [
+   "Karem Waled modeled and assembled the mechanism and developed its visual engineering presentation."
+  ],
+  "didp": [],
+  "system": [
+   "Built the gear and support geometry around the shaft intersection.",
+   "Used assembly constraints and sectional/angled views to inspect alignment and spatial relationships."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A focused CAD study of intersecting-shaft power transmission and assembly layout.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "bevel-gear.webp",
+    "Bevel-gear assembly showing the intersecting shafts and transmission layout."
+   ]
+  ],
+  "credit": "",
+  "cover": "bevel-gear.webp",
+  "repo": ""
+ },
+ "computer-vision": {
+  "title": "Object detection & perception",
+  "eyebrow": "Software / Computer-vision experiments",
+  "intro": "Camera pipelines using pretrained detectors to turn frames into labeled observations, with an additional ESP8266 alert integration.",
+  "role": "Python/OpenCV perception experiments and integration of a Flask detection API with an ESP8266 response device.",
+  "tech": [
+   "Python",
+   "OpenCV",
+   "YOLOv5",
+   "Flask",
+   "ESP8266"
+  ],
+  "context": "Computer-vision experiments",
+  "problem": [
+   "Connect visual detections to software and embedded behavior, while keeping capture, inference, data exchange, and output control understandable."
+  ],
+  "approach": [
+   "The archive includes SSD MobileNet and YOLO-family experiments for camera capture, preprocessing, inference, confidence filtering, and labeled overlays.",
+   "The public IoT bridge uses pretrained YOLOv5 detections, a Flask HTTP API, and ESP8266 polling to trigger an output for a configured object label.",
+   "The models are pretrained third-party models; this work focuses on application integration rather than original model training."
+  ],
+  "result": [
+   "Detection scripts, an example API result, and an embedded client. No benchmark accuracy, latency, or custom-trained model results are claimed."
+  ],
+  "did": [
+   "Implemented and studied Python/OpenCV detection pipelines using pretrained models.",
+   "Connected YOLOv5 output to a Flask HTTP service.",
+   "Implemented the ESP8266 polling and physical alert path.",
+   "Documented the difference between model integration and original model training."
+  ],
+  "didp": [],
+  "system": [
+   "Webcam capture feeds a Python inference process.",
+   "A pretrained YOLOv5 model returns labels, confidence values, and bounding boxes.",
+   "A Flask API stores and serves the latest detection result over the local network.",
+   "ESP8266 firmware polls the endpoint, parses the response, and activates an output when the target condition is met."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Perception pipeline",
+    "Frames are captured, preprocessed by the model tooling, filtered by confidence, and converted into a structured result."
+   ],
+   [
+    "Software-to-hardware bridge",
+    "The backend exposes a small REST contract so the microcontroller does not need to run inference; it only consumes the decision data."
+   ],
+   [
+    "Configurable reaction",
+    "Target class and confidence threshold can be changed in firmware to drive an LED, buzzer, relay, or another suitable output."
+   ]
+  ],
+  "evidence": [
+   "Python detection and API source.",
+   "ESP8266 client firmware.",
+   "Example JSON result and architecture/setup documentation.",
+   "Archived experiments using SSD MobileNet and YOLO-family models."
+  ],
+  "limits": [
+   "Models are pretrained third-party models; no custom training is claimed.",
+   "No formal accuracy, latency, or edge-deployment benchmark is claimed."
+  ],
+  "sources": [
+   [
+    "Python backend",
+    "Capture, inference, API, and helper scripts.",
+    "https://github.com/KaremWaledSa/esp8266-image-processing-alert/blob/main/backend/python"
+   ],
+   [
+    "ESP8266 client",
+    "HTTP polling and output reaction.",
+    "https://github.com/KaremWaledSa/esp8266-image-processing-alert/blob/main/firmware/esp8266_client"
+   ],
+   [
+    "Architecture",
+    "End-to-end data flow.",
+    "https://github.com/KaremWaledSa/esp8266-image-processing-alert/blob/main/docs/ARCHITECTURE.md"
+   ]
+  ],
+  "gallery": [
+   [
+    "computer-vision.png",
+    "Detection sample from the computer-vision project archive; separate from the ESP8266 bridge."
+   ]
+  ],
+  "credit": "",
+  "cover": "computer-vision.png",
+  "repo": "https://github.com/KaremWaledSa/esp8266-image-processing-alert"
+ },
+ "dc-motor-trainer": {
+  "title": "DC motor application trainer",
+  "eyebrow": "Embedded / Physical R&D prototype · Professional work",
+  "intro": "An educational electromechanical rig that makes motor drive, direction, transmission, travel, and limit behavior observable.",
+  "role": "Karem Waled worked on device design and execution, including assembly, R&D iteration, and electromechanical integration.",
+  "tech": [
+   "DC motors",
+   "Motor drivers",
+   "Linear motion",
+   "Sensors",
+   "Assembly"
+  ],
+  "context": "Physical R&D prototype · Professional work",
+  "problem": [
+   "Turn an abstract motor-control lesson into a physical mechanism whose electrical input and mechanical response can be studied directly."
+  ],
+  "approach": [
+   "Combined a motor, mechanical transmission, guided motion, and travel constraints in a bench-top demonstrator.",
+   "Iterated the assembly and integration so the control and mechanical behaviors could be tested together."
+  ],
+  "result": [
+   "A working physical trainer documented in the project gallery; measured performance data is not available for publication."
+  ],
+  "did": [
+   "Karem Waled worked on device design and execution, including assembly, R&D iteration, and electromechanical integration."
+  ],
+  "didp": [],
+  "system": [
+   "Combined a motor, mechanical transmission, guided motion, and travel constraints in a bench-top demonstrator.",
+   "Iterated the assembly and integration so the control and mechanical behaviors could be tested together."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A working physical trainer documented in the project gallery; measured performance data is not available for publication.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "motor-trainer.webp",
+    "Bench-top DC motor and linear-motion training device."
+   ]
+  ],
+  "credit": "",
+  "cover": "motor-trainer.webp",
+  "repo": ""
+ },
+ "door-buzzer": {
+  "title": "Remote IoT door buzzer",
+  "eyebrow": "Embedded / IoT firmware · Public source",
+  "intro": "A Blynk-connected ESP8266 output with provisioning and over-the-air update support.",
+  "role": "Application firmware and remote-trigger integration.",
+  "tech": [
+   "ESP8266",
+   "Blynk Edgent",
+   "Arduino C++"
+  ],
+  "context": "IoT firmware · Public source",
+  "problem": [
+   "Trigger a local output through a remotely connected application."
+  ],
+  "approach": [
+   "A Blynk virtual-pin command triggers an output pulse; the Edgent framework provides provisioning and OTA support."
+  ],
+  "result": [
+   "Documented public firmware; cloud behavior depends on the user's Blynk configuration."
+  ],
+  "did": [
+   "Application firmware and remote-trigger integration."
+  ],
+  "didp": [],
+  "system": [
+   "A Blynk virtual-pin command triggers an output pulse; the Edgent framework provides provisioning and OTA support."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Documented public firmware; cloud behavior depends on the user's Blynk configuration.",
+   "Public repository and documentation are available for inspection."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Repository overview",
+    "Scope, setup, evidence, and project status.",
+    "https://github.com/KaremWaledSa/esp8266-door-buzzer/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/esp8266-door-buzzer"
+ },
+ "embedded-drivers": {
+  "title": "AVR & STM32 driver practice",
+  "eyebrow": "Embedded / Training work · Firmware archive",
+  "intro": "Low-level exercises spanning GPIO, ADC, timers, interrupts, displays, keypads, and communication interfaces.",
+  "role": "Embedded programming and peripheral-interfacing practice.",
+  "tech": [
+   "Embedded C",
+   "AVR",
+   "STM32",
+   "Peripheral drivers"
+  ],
+  "context": "Training work · Firmware archive",
+  "problem": [
+   "Understand the interface between microcontroller registers, reusable drivers, and application behavior."
+  ],
+  "approach": [
+   "Archived examples organize peripheral interfaces and application logic into separate layers.",
+   "Course and instructor material is distinguished from original team capstone work."
+  ],
+  "result": [
+   "A recovered learning archive used to document embedded foundations."
+  ],
+  "did": [
+   "Implemented and studied low-level peripheral drivers and application exercises.",
+   "Worked with GPIO, ADC, timers, PWM, interrupts, displays, keypads, serial buses, and state-oriented applications.",
+   "Organized the archive to separate reusable drivers from higher-level experiments."
+  ],
+  "didp": [],
+  "system": [
+   "MCU register and peripheral configuration.",
+   "Reusable hardware-abstraction and component layers.",
+   "Small applications that exercise one or more peripherals together."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Digital and analog I/O",
+    "GPIO and ADC exercises connect register configuration to observable inputs and outputs."
+   ],
+   [
+    "Timing and control",
+    "Timer, interrupt, and PWM work supports periodic behavior, measurement, and actuator control."
+   ],
+   [
+    "Communication",
+    "UART, SPI, and I2C exercises build the foundations for integrating sensors, displays, and external controllers."
+   ]
+  ],
+  "evidence": [
+   "Recovered C source and project files.",
+   "AVR-focused public archive plus STM32 training material retained locally."
+  ],
+  "limits": [
+   "Training exercises are presented as foundations, not commercial driver libraries.",
+   "Instructor/course material is not claimed as original work."
+  ],
+  "sources": [
+   [
+    "AVR archive",
+    "GPIO, ADC, timers, interrupts, LCD/keypad, and communication exercises.",
+    ""
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": ""
+ },
+ "firefighter-robot": {
+  "title": "Fire-detection mobile robot",
+  "eyebrow": "Robotics / Prototype archive · Limited media",
+  "intro": "A mobile-robot project exploring fire sensing, motor control, and response logic.",
+  "role": "Embedded sensing and mobile-robot experimentation.",
+  "tech": [
+   "C / C++",
+   "Sensors",
+   "Motor control"
+  ],
+  "context": "Prototype archive · Limited media",
+  "problem": [
+   "Explore how a sensed fire-related event can drive mobile-robot behavior."
+  ],
+  "approach": [
+   "The CV and archive describe sensing, motion control, and response behavior."
+  ],
+  "result": [
+   "Included as an archived project. Hardware completion and measured performance are not established by the current material."
+  ],
+  "did": [
+   "Embedded sensing and mobile-robot experimentation."
+  ],
+  "didp": [],
+  "system": [
+   "The CV and archive describe sensing, motion control, and response behavior."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Included as an archived project. Hardware completion and measured performance are not established by the current material.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": ""
+ },
+ "industrial-prototypes": {
+  "title": "Robotics & automation R&D",
+  "eyebrow": "Robotics / Physical prototypes · Professional work",
+  "intro": "Four hands-on systems: a PLC process station, a DC-motor trainer, Raspberry Pi mobile robots, and interactive robotic demonstrators.",
+  "role": "Design and execution participation across all four devices, with primary responsibility for R&D, assembly, and subsystem integration.",
+  "tech": [
+   "PLC",
+   "Raspberry Pi",
+   "Motor control",
+   "Sensors",
+   "Electromechanical assembly"
+  ],
+  "context": "Physical prototypes · Professional work",
+  "problem": [
+   "Turn separate mechanical, electrical, and control elements into working educational and industrial demonstrators that make system behavior visible."
+  ],
+  "approach": [
+   "Assembled and integrated a process-training station combining tanks, valves, pumps, sensors, and PLC-based sequencing.",
+   "Worked on a DC-motor linear-motion trainer, connecting the mechanical transmission, motor drive, and movement constraints.",
+   "Supported prototype design, assembly, and integration of Raspberry Pi mobile robots and interactive robotic-arm systems."
+  ],
+  "result": [
+   "Four physical devices documented with authentic photographs and demonstration videos. The collection shows practical R&D, assembly, and troubleshooting across multiple engineering disciplines."
+  ],
+  "did": [
+   "Participated in the design and execution of all four devices.",
+   "Led practical R&D, assembly, and subsystem integration work.",
+   "Connected mechanical, electrical, sensing, control, and computing elements into demonstrable systems.",
+   "Supported iteration and troubleshooting when behavior at one subsystem affected another."
+  ],
+  "didp": [],
+  "system": [
+   "PLC process station: tanks, pipework, pumps, valves, sensors, and a control cabinet.",
+   "DC motor trainer: motor drive, mechanical transmission, guided travel, and movement constraints.",
+   "Mobile robots: Raspberry Pi compute, motor control, chassis, power, and sensing.",
+   "Interactive robots: mechanisms, actuation, embedded control, and programmed demonstrations."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Prototype integration",
+    "Each device required mechanical fit, electrical continuity, correct power distribution, sensor placement, actuator behavior, and control logic to agree at the same time."
+   ],
+   [
+    "R&D iteration",
+    "Development involved assembling a testable version, observing system behavior, isolating the responsible subsystem, and refining the design or integration."
+   ],
+   [
+    "Training-oriented design",
+    "The systems were built so learners and operators could see the relationship between a command, an electrical response, and the resulting physical behavior."
+   ]
+  ],
+  "evidence": [
+   "Authentic photographs of all four completed or development-stage physical devices.",
+   "Direct confirmation from Karem Waled of his role and permission to present the work.",
+   "Separate case-study pages for each device in the portfolio."
+  ],
+  "limits": [
+   "Internal production drawings, customer information, and proprietary source files are excluded.",
+   "The portfolio does not invent quantitative performance data that was not preserved."
+  ],
+  "sources": [
+   [
+    "Public case study",
+    "Photographic and engineering narrative; internal company files remain private.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "plc-process.webp",
+    "PLC process-control training station."
+   ],
+   [
+    "motor-trainer.webp",
+    "DC-motor application and linear-motion trainer."
+   ],
+   [
+    "mobile-robots.webp",
+    "Raspberry Pi mobile robot prototypes."
+   ],
+   [
+    "robotic-demonstrators.webp",
+    "Interactive robotics demonstrators."
+   ]
+  ],
+  "credit": "<p>Professional team work. Karem&#39;s role and permission to show the photographs were confirmed directly. Photographs document the devices; internal design files are not part of this website.</p>",
+  "cover": "plc-process.webp",
+  "repo": ""
+ },
+ "inmoov": {
+  "title": "InMoov humanoid robot",
+  "eyebrow": "Robotics / Team graduation project · 2022",
+  "intro": "A life-size, 3D-printed assistive robot bringing together articulated motion, a mobile base, perception, and a ROS software system.",
+  "role": "Embedded motion and calibration work, robot subsystem integration, and ROS/OpenCV experiments within the graduation team.",
+  "tech": [
+   "ROS 1",
+   "Arduino / C++",
+   "OpenCV",
+   "URDF",
+   "MoveIt",
+   "SolidWorks"
+  ],
+  "context": "Team graduation project · 2022",
+  "problem": [
+   "Develop an existing open-source humanoid into an integrated assistive platform. The engineering work spans joint actuation, wiring, robot description, perception, and mobile navigation."
+  ],
+  "approach": [
+   "Recovered Arduino sketches cover joint motion, fingers, shoulders, potentiometer mapping, and calibration. These show the hardware-facing side of the project.",
+   "Archived system material covers encoder odometry and IMU fusion, Kinect-based mapping, and the ROS 1 move_base navigation stack with global and local costmaps.",
+   "The manipulation workflow goes from a SolidWorks assembly to URDF, MoveIt configuration, and a rosserial interface sending joint commands to Arduino."
+  ],
+  "result": [
+   "A documented team robot-development project with firmware, CAD, ROS visualizations, and physical integration evidence. The galleries show team-level system work without assigning every subsystem to one contributor."
+  ],
+  "did": [
+   "Developed and calibrated Arduino-based motion experiments for fingers, shoulders, and articulated joints.",
+   "Worked across embedded actuation, mechanical assembly, wiring, and subsystem integration rather than treating each discipline in isolation.",
+   "Contributed to ROS and OpenCV experiments used to visualize, command, and extend the robot platform.",
+   "Supported integration and debugging as part of the graduation team; team-level results are clearly separated from individual contribution."
+  ],
+  "didp": [],
+  "system": [
+   "Mechanical layer: a life-size 3D-printed humanoid structure with articulated arms, hands, head, and a mobile base.",
+   "Embedded layer: Arduino-compatible controllers, servo actuation, potentiometer feedback and calibration routines.",
+   "Robot-model layer: CAD-derived geometry represented through URDF and visualized in RViz.",
+   "Manipulation layer: MoveIt configuration and joint-command flow toward the hardware interface.",
+   "Perception and mobility layer: camera experiments, odometry/IMU concepts, mapping, costmaps, and the ROS navigation workflow."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Motion and calibration",
+    "Recovered sketches expose how commanded positions, mapped potentiometer readings, servo limits, and joint-specific routines were used to make physical motion repeatable."
+   ],
+   [
+    "Robot description and manipulation",
+    "The workflow connects mechanical assemblies to a URDF robot model, checks the model in RViz, prepares it in MoveIt, and routes joint commands toward embedded controllers."
+   ],
+   [
+    "Mobile robotics stack",
+    "The wider team system includes map generation, localization-related sensor inputs, global/local cost representations, and movement planning for the mobile platform."
+   ],
+   [
+    "Integration reality",
+    "The strongest engineering lesson was at the interfaces: mechanical tolerances affect calibration, wiring affects motion reliability, and software assumptions must match the physical robot."
+   ]
+  ],
+  "evidence": [
+   "Personal photograph with the physical InMoov platform.",
+   "ROS visualizations for the robot model, manipulation configuration, mapping, and navigation cost representation.",
+   "Photographic evidence of upper-body wiring and hardware integration.",
+   "Archived Arduino sketches, CAD material, and integration records retained in the private project archive."
+  ],
+  "limits": [
+   "This was a team graduation project; the complete robot is not presented as one person's work.",
+   "The public case study highlights Karem Waled's confirmed contribution and labels wider system results as team work.",
+   "No unsupported performance, autonomy, or production-readiness claim is made."
+  ],
+  "sources": [
+   [
+    "Project overview",
+    "System scope, contribution boundary, technologies, and safety notes.",
+    ""
+   ],
+   [
+    "Embedded archive",
+    "Motion, calibration, joint-control, and sensor experiments retained in the private repository.",
+    ""
+   ],
+   [
+    "CAD and ROS material",
+    "Robot geometry, URDF-related work, visualization, and integration artifacts retained for review.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "inmoov-rviz.webp",
+    "ROS visualization of the humanoid model and articulated joints in RViz."
+   ],
+   [
+    "inmoov-moveit.webp",
+    "MoveIt configuration workflow for loading and checking the robot model."
+   ],
+   [
+    "inmoov-mapping.webp",
+    "Environment-mapping output from the mobile robotics subsystem."
+   ],
+   [
+    "inmoov-costmap.webp",
+    "Navigation costmap visualization used to represent free and occupied space."
+   ],
+   [
+    "inmoov-hardware.webp",
+    "Upper-body wiring, actuation, and subsystem integration during development."
+   ],
+   [
+    "karem-inmoov.webp",
+    "Karem with the InMoov platform · personal photograph, October 2021."
+   ]
+  ],
+  "credit": "<p><strong>Karem Waled: embedded motion, joint calibration, subsystem integration, and ROS/OpenCV experiments.</strong></p><p>Graduation team: Abanoub Ramses Soliman, Ali-eldeen Khaled, Ali Mostafa Hafez, Amr Hassan Khorshed, Hossam Nasr Elghareeb Mansour, Masa Wael Daham, and Karem Waled. Supervised by Mohamed Ibrahim Awad and Shady Ahmed Maged. The platform builds on Gaël Langevin&#39;s open-source InMoov design and earlier Ain Shams teams&#39; work.</p>",
+  "cover": "inmoov-rviz.webp",
+  "repo": ""
+ },
+ "interactive-robot-demonstrators": {
+  "title": "Interactive robot demonstrators",
+  "eyebrow": "Robotics / Physical R&D prototypes · Professional work",
+  "intro": "Robotic-arm and interactive demonstrators designed to make motion, sequencing, and human-facing behavior tangible.",
+  "role": "Karem Waled contributed to design and implementation, with responsibility across R&D, assembly, and integration.",
+  "tech": [
+   "Robotic arms",
+   "Motion control",
+   "Embedded integration",
+   "Prototyping"
+  ],
+  "context": "Physical R&D prototypes · Professional work",
+  "problem": [
+   "Create engaging robotic devices whose movement and interaction can be demonstrated reliably in an educational setting."
+  ],
+  "approach": [
+   "Integrated mechanisms, actuation, electronics, and programmed motion into demonstrator platforms.",
+   "Supported iterative mechanical adjustment and system-level debugging during development."
+  ],
+  "result": [
+   "Physical interactive prototypes documented with authentic imagery. Internal source and manufacturing files remain private."
+  ],
+  "did": [
+   "Karem Waled contributed to design and implementation, with responsibility across R&D, assembly, and integration."
+  ],
+  "didp": [],
+  "system": [
+   "Integrated mechanisms, actuation, electronics, and programmed motion into demonstrator platforms.",
+   "Supported iterative mechanical adjustment and system-level debugging during development."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Physical interactive prototypes documented with authentic imagery. Internal source and manufacturing files remain private.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "robotic-demonstrators.webp",
+    "Interactive robotic systems used as physical engineering demonstrators."
+   ]
+  ],
+  "credit": "",
+  "cover": "robotic-demonstrators.webp",
+  "repo": ""
+ },
+ "kingdom-of-steps": {
+  "title": "Kingdom of Steps",
+  "eyebrow": "Software / Mobile prototype · Sensor integration",
+  "intro": "A bilingual gamified pedometer connecting device step sensors, optional Health Connect history, local persistence, and daily goals.",
+  "role": "Flutter development, sensor integration, localization, and activity workflows under the Entropia Studio development account.",
+  "tech": [
+   "Flutter",
+   "Pedometer",
+   "Health Connect",
+   "Hive",
+   "Provider"
+  ],
+  "context": "Mobile prototype · Sensor integration",
+  "problem": [
+   "Convert device activity data into a coherent local progress experience."
+  ],
+  "approach": [
+   "Integrated step sensors and permissions, optional historical health data, and persistent activity state.",
+   "Built goals, streaks, challenges, bilingual UI, and progress visualization."
+  ],
+  "result": [
+   "A functional local mobile prototype. Cloud-backed clans and competition remain product concepts."
+  ],
+  "did": [
+   "Implemented the Flutter application, sensor permissions, local persistence, and bilingual interface.",
+   "Integrated live pedometer readings and optional Health Connect history.",
+   "Built goals, streaks, challenges, and progress presentation."
+  ],
+  "didp": [],
+  "system": [
+   "Device step sensor provides live activity events.",
+   "Health Connect can supplement historical readings when available and permitted.",
+   "Hive stores local progress and preferences.",
+   "Provider coordinates app state across goals, challenges, localization, and screens."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Sensor normalization",
+    "The app translates device sensor events into a local daily progress model while handling permissions and unavailable data."
+   ],
+   [
+    "Local-first state",
+    "Progress and preferences persist on the device so the core experience does not depend on a remote service."
+   ]
+  ],
+  "evidence": [
+   "Complete Flutter source and platform configuration.",
+   "Bilingual UI, activity state, goals, streaks, and local storage."
+  ],
+  "limits": [
+   "Cloud-backed clans and competition are concepts rather than completed backend features.",
+   "Step data availability varies by device and platform permission."
+  ],
+  "sources": [
+   [
+    "Flutter source",
+    "Sensors, storage, state management, localization, and UI.",
+    "https://github.com/KaremWaledSa/kingdom-of-steps/blob/main/lib"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/kingdom-of-steps"
+ },
+ "mechanical-design": {
+  "title": "Mechanical design & CAD",
+  "eyebrow": "Mechanical / Design examples · Assemblies & drawings",
+  "intro": "Mechanisms, intersecting-shaft gear assemblies, sheet-metal parts, and drawings that communicate design intent.",
+  "role": "Mechanical modeling, assembly design, and technical drawing work. These are representative examples of my design practice.",
+  "tech": [
+   "SolidWorks",
+   "Assemblies",
+   "Sheet metal",
+   "Engineering drawings"
+  ],
+  "context": "Design examples · Assemblies & drawings",
+  "problem": [
+   "Translate a mechanical idea into a model whose parts, constraints, motion, and manufacturing intent can be understood and reviewed."
+  ],
+  "approach": [
+   "The vice assembly demonstrates part relationships, assembly mates, and drawing communication.",
+   "A bevel-gear assembly explores intersecting-shaft power transmission and alignment.",
+   "The sheet-metal example brings model features, bend intent, and drawing layout together."
+  ],
+  "result": [
+   "A visual collection of CAD assemblies and design documentation. These examples are not described as released or production-validated products."
+  ],
+  "did": [
+   "Mechanical modeling, assembly design, and technical drawing work. These are representative examples of my design practice."
+  ],
+  "didp": [],
+  "system": [
+   "The vice assembly demonstrates part relationships, assembly mates, and drawing communication.",
+   "A bevel-gear assembly explores intersecting-shaft power transmission and alignment.",
+   "The sheet-metal example brings model features, bend intent, and drawing layout together."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A visual collection of CAD assemblies and design documentation. These examples are not described as released or production-validated products.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "vice-assembly.webp",
+    "Mechanical vice assembly."
+   ],
+   [
+    "bevel-gear.webp",
+    "Bevel-gear assembly and alignment."
+   ],
+   [
+    "cad-sheet-metal.jpg",
+    "Sheet-metal model and technical drawing."
+   ]
+  ],
+  "credit": "<p>Design examples from my own practice. Native files remain in the reviewed project archive.</p>",
+  "cover": "vice-assembly.webp",
+  "repo": ""
+ },
+ "mechanical-vice": {
+  "title": "Mechanical vice assembly",
+  "eyebrow": "Mechanical / CAD case study · Assembly design",
+  "intro": "A multi-part mechanical assembly focused on part relationships, constraints, motion, and clear engineering communication.",
+  "role": "Karem Waled completed the part modeling, assembly definition, mate strategy, and drawing presentation.",
+  "tech": [
+   "SolidWorks",
+   "Part modeling",
+   "Assemblies",
+   "Engineering drawings"
+  ],
+  "context": "CAD case study · Assembly design",
+  "problem": [
+   "Represent a functional clamping mechanism as a coherent assembly with understandable motion and manufacturable part intent."
+  ],
+  "approach": [
+   "Modeled the component geometry and organized the assembly around functional interfaces.",
+   "Applied mates to preserve intended movement and prepared views that communicate the mechanism."
+  ],
+  "result": [
+   "A complete visual CAD case study demonstrating mechanical reasoning and assembly communication."
+  ],
+  "did": [
+   "Karem Waled completed the part modeling, assembly definition, mate strategy, and drawing presentation."
+  ],
+  "didp": [],
+  "system": [
+   "Modeled the component geometry and organized the assembly around functional interfaces.",
+   "Applied mates to preserve intended movement and prepared views that communicate the mechanism."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A complete visual CAD case study demonstrating mechanical reasoning and assembly communication.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "vice-assembly.webp",
+    "SolidWorks vice assembly with component relationships and engineering views."
+   ]
+  ],
+  "credit": "",
+  "cover": "vice-assembly.webp",
+  "repo": ""
+ },
+ "ntp-lantern": {
+  "title": "Time-aware IoT lantern",
+  "eyebrow": "Embedded / Scheduling experiment · Public source",
+  "intro": "An NTP-synchronized ESP8266 LED scheduler with a configured overnight time window.",
+  "role": "Time synchronization, schedule logic, and output control.",
+  "tech": [
+   "ESP8266",
+   "NTP",
+   "Arduino C++"
+  ],
+  "context": "Scheduling experiment · Public source",
+  "problem": [
+   "Schedule a light across midnight without a separate real-time-clock module."
+  ],
+  "approach": [
+   "Synchronizes time over Wi-Fi and applies a configurable daily schedule, including overnight intervals."
+  ],
+  "result": [
+   "Public firmware and documentation. The schedule uses configured times rather than calculated sunrise or sunset."
+  ],
+  "did": [
+   "Time synchronization, schedule logic, and output control."
+  ],
+  "didp": [],
+  "system": [
+   "Synchronizes time over Wi-Fi and applies a configurable daily schedule, including overnight intervals."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Public firmware and documentation. The schedule uses configured times rather than calculated sunrise or sunset.",
+   "Public repository and documentation are available for inspection."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Repository overview",
+    "Scope, setup, evidence, and project status.",
+    "https://github.com/KaremWaledSa/esp8266-ntp-ramadan-lantern/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/esp8266-ntp-ramadan-lantern"
+ },
+ "odoo-workflows": {
+  "title": "Odoo service & delivery workflows",
+  "eyebrow": "Software / Professional software · Anonymized case study",
+  "intro": "A Customer 360 service workspace and delivery/daily-work workflows with traceable records and review states.",
+  "role": "Requirements analysis, workflow design, Odoo model/view development, validation, and integration.",
+  "tech": [
+   "Odoo",
+   "Python",
+   "XML",
+   "ORM",
+   "PostgreSQL"
+  ],
+  "context": "Professional software · Anonymized case study",
+  "problem": [
+   "Connect service information and daily operational work into consistent, reviewable ERP workflows."
+  ],
+  "approach": [
+   "Developed the customer-service workspace and related follow-up records.",
+   "Implemented delivery and daily-work flows with relational models, views, and structured validation."
+  ],
+  "result": [
+   "An anonymized architecture and contribution case study. Business names, identifiable screenshots, and production records are excluded."
+  ],
+  "did": [
+   "Translated service and delivery requirements into Odoo data models and workflows.",
+   "Implemented Python business logic, XML views, relational fields, permissions, and validation.",
+   "Developed customer-service and delivery/daily-work flows while protecting identifiable business data.",
+   "Handled debugging and integration across model, view, and workflow layers."
+  ],
+  "didp": [],
+  "system": [
+   "Customer 360 workspace links service context and follow-up records.",
+   "Relational models preserve the connection between customers, tasks, status, and operational history.",
+   "Delivery and daily-work states structure how records move through review and completion.",
+   "Access rules and validation constrain who can perform sensitive actions and what constitutes a valid record."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Data model",
+    "Odoo ORM models encode business entities, their relationships, status fields, and derived behavior."
+   ],
+   [
+    "Operator experience",
+    "XML forms, lists, actions, and menus organize the workflow around the information needed at each step."
+   ],
+   [
+    "Workflow integrity",
+    "Validation and controlled state transitions help keep service and delivery records consistent and traceable."
+   ]
+  ],
+  "evidence": [
+   "Anonymized architecture and contribution documentation.",
+   "Functional maps for customer service, delivery, and daily work.",
+   "No client records, identifiable screenshots, credentials, or proprietary production data."
+  ],
+  "limits": [
+   "The public repository is a portfolio case study, not the proprietary production module.",
+   "Business names and client identity remain intentionally omitted."
+  ],
+  "sources": [
+   [
+    "Case studies",
+    "Anonymized workflow and engineering notes.",
+    "https://github.com/KaremWaledSa/odoo-erp-workflow-modules/blob/main/docs"
+   ],
+   [
+    "Repository overview",
+    "Scope, functional map, contribution, and privacy boundary.",
+    "https://github.com/KaremWaledSa/odoo-erp-workflow-modules/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/odoo-erp-workflow-modules"
+ },
+ "plc-process-station": {
+  "title": "PLC process-control station",
+  "eyebrow": "Robotics / Physical R&D prototype · Professional work",
+  "intro": "A compact process-training system combining tanks, fluid routing, industrial sensing, actuation, and PLC sequencing.",
+  "role": "Karem Waled contributed to the design and execution of the device, with direct responsibility for R&D, assembly, integration, and troubleshooting.",
+  "tech": [
+   "PLC",
+   "Industrial sensors",
+   "Pumps & valves",
+   "Electrical integration"
+  ],
+  "context": "Physical R&D prototype · Professional work",
+  "problem": [
+   "Create a visible, teachable process system in which sensing, control logic, and physical fluid movement can be inspected as one machine."
+  ],
+  "approach": [
+   "Integrated the mechanical process path with sensors, pumps, valves, and a control cabinet.",
+   "Supported sequencing, wiring checks, assembly, and subsystem-level troubleshooting during prototype development."
+  ],
+  "result": [
+   "A physical training station documented with an authentic project photograph. Internal production drawings and proprietary control files are not published."
+  ],
+  "did": [
+   "Karem Waled contributed to the design and execution of the device, with direct responsibility for R&D, assembly, integration, and troubleshooting."
+  ],
+  "didp": [],
+  "system": [
+   "Integrated the mechanical process path with sensors, pumps, valves, and a control cabinet.",
+   "Supported sequencing, wiring checks, assembly, and subsystem-level troubleshooting during prototype development."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A physical training station documented with an authentic project photograph. Internal production drawings and proprietary control files are not published.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "plc-process.webp",
+    "Completed process-control station showing the tanks, pipework, field devices, and control cabinet."
+   ]
+  ],
+  "credit": "",
+  "cover": "plc-process.webp",
+  "repo": ""
+ },
+ "rag-assistant": {
+  "title": "Human-reviewed AI assistant",
+  "eyebrow": "Software / Full-stack prototype · Retrieval & review",
+  "intro": "A customer-service workflow combining semantic retrieval, response generation, a WhatsApp integration layer, and a human approval inbox.",
+  "role": "Backend and application implementation, system integration, and R&D under the Entropia Studio development account.",
+  "tech": [
+   "Node.js / Express",
+   "PostgreSQL",
+   "pgvector",
+   "Flutter",
+   "RAG"
+  ],
+  "context": "Full-stack prototype · Retrieval & review",
+  "problem": [
+   "Help operators respond using approved business knowledge while preserving human control over outgoing customer messages."
+  ],
+  "approach": [
+   "An authenticated Express API connects semantic retrieval over PostgreSQL/pgvector with response generation.",
+   "A Flutter inbox lets an operator review, edit, or approve the proposed response before the delivery step.",
+   "The repository includes mocked unit/integration tests, a React proof of concept, and a Docker Compose development environment."
+  ],
+  "result": [
+   "A functional prototype with source and test infrastructure. Live messaging and AI services require configured external accounts; the website does not claim production deployment."
+  ],
+  "did": [
+   "Designed and implemented the backend workflow and application integration.",
+   "Connected semantic retrieval, response generation, review states, and a messaging adapter boundary.",
+   "Built the Flutter operator inbox for editing and approval.",
+   "Added mocked unit/integration tests and a reproducible local development environment."
+  ],
+  "didp": [],
+  "system": [
+   "Knowledge is stored in PostgreSQL with pgvector-compatible embeddings.",
+   "An authenticated Express API retrieves relevant context and prepares a proposed answer.",
+   "The answer enters a review queue instead of being sent automatically.",
+   "A Flutter interface lets an operator inspect, edit, approve, or reject the draft.",
+   "A WhatsApp adapter layer represents the external delivery boundary."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Retrieval",
+    "Queries are converted into a semantic search against approved business knowledge before drafting a response."
+   ],
+   [
+    "Human control",
+    "Review status is a first-class workflow state; the operator remains responsible for the outgoing message."
+   ],
+   [
+    "Testability",
+    "External AI and messaging services are isolated behind mocked boundaries so core workflow behavior can be tested locally."
+   ]
+  ],
+  "evidence": [
+   "Express backend and database schema.",
+   "Flutter review application.",
+   "React proof of concept, WhatsApp adapter, Docker Compose environment, and automated tests."
+  ],
+  "limits": [
+   "Production AI and messaging behavior requires separately configured external accounts.",
+   "The repository demonstrates architecture and workflow, not a claimed production deployment."
+  ],
+  "sources": [
+   [
+    "Backend",
+    "API, services, authentication, and tests.",
+    "https://github.com/KaremWaledSa/ai-customer-service-rag-assistant/blob/main/backend"
+   ],
+   [
+    "Database",
+    "Schema and vector-search setup.",
+    "https://github.com/KaremWaledSa/ai-customer-service-rag-assistant/blob/main/database"
+   ],
+   [
+    "Flutter review app",
+    "Human approval inbox.",
+    "https://github.com/KaremWaledSa/ai-customer-service-rag-assistant/blob/main/flutter_app"
+   ],
+   [
+    "WhatsApp adapter",
+    "Messaging integration boundary.",
+    "https://github.com/KaremWaledSa/ai-customer-service-rag-assistant/blob/main/whatsapp"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/ai-customer-service-rag-assistant"
+ },
+ "raspberry-pi-mobile-robots": {
+  "title": "Raspberry Pi mobile robots",
+  "eyebrow": "Robotics / Physical R&D prototypes · Professional work",
+  "intro": "Mobile platforms developed for hands-on experimentation with computing, sensing, motor drive, and robot behavior.",
+  "role": "Karem Waled participated in design and execution and led practical R&D, assembly, and subsystem integration work.",
+  "tech": [
+   "Raspberry Pi",
+   "Motor control",
+   "Sensors",
+   "Mobile robotics"
+  ],
+  "context": "Physical R&D prototypes · Professional work",
+  "problem": [
+   "Build modular mobile platforms that can support progressive robotics experiments without hiding the hardware-software interfaces."
+  ],
+  "approach": [
+   "Assembled chassis, compute, motor-drive, power, and sensor elements into testable platforms.",
+   "Used iterative integration and troubleshooting to prepare the robots for demonstrations and educational scenarios."
+  ],
+  "result": [
+   "Multiple physical mobile-robot prototypes with authentic photographic evidence. Specific autonomy benchmarks are not claimed."
+  ],
+  "did": [
+   "Karem Waled participated in design and execution and led practical R&D, assembly, and subsystem integration work."
+  ],
+  "didp": [],
+  "system": [
+   "Assembled chassis, compute, motor-drive, power, and sensor elements into testable platforms.",
+   "Used iterative integration and troubleshooting to prepare the robots for demonstrations and educational scenarios."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Multiple physical mobile-robot prototypes with authentic photographic evidence. Specific autonomy benchmarks are not claimed.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "mobile-robots.webp",
+    "Raspberry Pi mobile platforms during prototype development and integration."
+   ]
+  ],
+  "credit": "",
+  "cover": "mobile-robots.webp",
+  "repo": ""
+ },
+ "relay-controller": {
+  "title": "Six-relay Wi-Fi controller",
+  "eyebrow": "Embedded / Embedded web control · Public source",
+  "intro": "An ESP8266 access point serving a browser interface for momentary and latched relay outputs.",
+  "role": "Embedded web-interface and output-state implementation.",
+  "tech": [
+   "ESP8266",
+   "Arduino C++",
+   "HTTP",
+   "Wi-Fi AP"
+  ],
+  "context": "Embedded web control · Public source",
+  "problem": [
+   "Control multiple outputs locally from a browser without a cloud service."
+  ],
+  "approach": [
+   "The microcontroller hosts its own access point and HTTP interface.",
+   "Two momentary outputs and four toggle outputs use distinct press/release and latched-state behaviors."
+  ],
+  "result": [
+   "Public firmware and wiring documentation for the local control interface."
+  ],
+  "did": [
+   "Embedded web-interface and output-state implementation."
+  ],
+  "didp": [],
+  "system": [
+   "The microcontroller hosts its own access point and HTTP interface.",
+   "Two momentary outputs and four toggle outputs use distinct press/release and latched-state behaviors."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Public firmware and wiring documentation for the local control interface.",
+   "Public repository and documentation are available for inspection."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Repository overview",
+    "Scope, setup, evidence, and project status.",
+    "https://github.com/KaremWaledSa/esp8266-6relay-web-controller/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/esp8266-6relay-web-controller"
+ },
+ "ros2-mobile-robot": {
+  "title": "ROS 2 mobile-robot study",
+  "eyebrow": "Robotics / Active learning · Milestone 0",
+  "intro": "A simulation-first learning project preparing an environment for mapping, localization, navigation, and waypoint missions.",
+  "role": "Environment audit and project setup; currently studying the navigation stack.",
+  "tech": [
+   "ROS 2 Jazzy",
+   "Ubuntu 24.04",
+   "Nav2 · learning",
+   "SLAM Toolbox · learning"
+  ],
+  "context": "Active learning · Milestone 0",
+  "problem": [
+   "Build a reproducible learning environment before implementing a mobile-robot navigation demonstration."
+  ],
+  "approach": [
+   "The repository records the Ubuntu/ROS environment and an incremental project plan.",
+   "Mapping, localization, navigation, and waypoint missions are the intended next stages; completed navigation is not yet demonstrated."
+  ],
+  "result": [
+   "Milestone 0: environment audit and setup. This is ongoing learning work, not a completed autonomous system."
+  ],
+  "did": [
+   "Audited and documented the Ubuntu 24.04 / ROS 2 Jazzy environment.",
+   "Defined an incremental learning plan for mapping, localization, navigation, and waypoint missions.",
+   "Maintains honest milestone labeling so planned Nav2/SLAM work is not presented as completed expertise."
+  ],
+  "didp": [],
+  "system": [
+   "Planned simulation-first mobile base and sensor model.",
+   "Planned SLAM Toolbox mapping stage.",
+   "Planned localization and Nav2 planning/control stage.",
+   "Planned waypoint mission and reproducibility checks."
+  ],
+  "sysp": [],
+  "impl": [
+   [
+    "Current milestone",
+    "Milestone 0 records the environment and repository structure required before robot behavior is implemented."
+   ],
+   [
+    "Next milestone",
+    "The next deliverable is a reproducible simulated robot description and sensor stack, followed by mapping and navigation."
+   ]
+  ],
+  "evidence": [
+   "Public learning repository.",
+   "Environment audit and staged implementation prompt."
+  ],
+  "limits": [
+   "SLAM, Nav2, localization, and waypoint missions are learning goals, not completed results.",
+   "No fabricated simulation screenshots or success metrics are shown."
+  ],
+  "sources": [
+   [
+    "Learning roadmap",
+    "Current milestone and planned stages.",
+    "https://github.com/KaremWaledSa/ros2_autonomous_mobile_robot/blob/main/README.md"
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": "https://github.com/KaremWaledSa/ros2_autonomous_mobile_robot"
+ },
+ "sheet-metal-enclosure": {
+  "title": "Sheet-metal enclosure",
+  "eyebrow": "Mechanical / CAD case study · Fabrication intent",
+  "intro": "A sheet-metal design study connecting 3D form, bends, feature placement, and technical drawing output.",
+  "role": "Karem Waled created the sheet-metal model and prepared the associated engineering drawing.",
+  "tech": [
+   "SolidWorks Sheet Metal",
+   "Bends",
+   "Flat-pattern thinking",
+   "Drawings"
+  ],
+  "context": "CAD case study · Fabrication intent",
+  "problem": [
+   "Design a folded part whose geometry and bend intent remain understandable from model through drawing."
+  ],
+  "approach": [
+   "Developed the enclosure using sheet-metal features and bend-aware geometry.",
+   "Prepared drawing views to communicate the final form and fabrication intent."
+  ],
+  "result": [
+   "A documented sheet-metal example showing both the modeled component and its technical presentation."
+  ],
+  "did": [
+   "Karem Waled created the sheet-metal model and prepared the associated engineering drawing."
+  ],
+  "didp": [],
+  "system": [
+   "Developed the enclosure using sheet-metal features and bend-aware geometry.",
+   "Prepared drawing views to communicate the final form and fabrication intent."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A documented sheet-metal example showing both the modeled component and its technical presentation.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [
+   [
+    "cad-sheet-metal.jpg",
+    "Sheet-metal model and technical drawing layout."
+   ]
+  ],
+  "credit": "",
+  "cover": "cad-sheet-metal.jpg",
+  "repo": ""
+ },
+ "smart-home": {
+  "title": "Connected smart home",
+  "eyebrow": "Embedded / Learning prototype · Archive",
+  "intro": "ESP-based sensing and output control with remote-monitoring dashboard experiments.",
+  "role": "Microcontroller interfacing and IoT experiments.",
+  "tech": [
+   "ESP32 / ESP8266",
+   "Sensors",
+   "Blynk",
+   "ThingSpeak"
+  ],
+  "context": "Learning prototype · Archive",
+  "problem": [
+   "Connect environmental readings and controllable outputs to an accessible monitoring interface."
+  ],
+  "approach": [
+   "Explored sensor inputs, actuator outputs, and IoT dashboards in archived learning work."
+  ],
+  "result": [
+   "Project records and learning material; a complete public demonstration is not available."
+  ],
+  "did": [
+   "Microcontroller interfacing and IoT experiments."
+  ],
+  "didp": [],
+  "system": [
+   "Explored sensor inputs, actuator outputs, and IoT dashboards in archived learning work."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Project records and learning material; a complete public demonstration is not available.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": ""
+ },
+ "smart-scooter": {
+  "title": "Smart scooter control",
+  "eyebrow": "Embedded / IoT prototype · Project archive",
+  "intro": "ESP8266-hosted HTTP controls for scooter lighting and selected device functions.",
+  "role": "Arduino firmware, local web control, and device-state handling.",
+  "tech": [
+   "ESP8266",
+   "Arduino C++",
+   "HTTP"
+  ],
+  "context": "IoT prototype · Project archive",
+  "problem": [
+   "Expose embedded device controls through a local browser interface."
+  ],
+  "approach": [
+   "Handled HTTP commands and mapped them to hardware output states."
+  ],
+  "result": [
+   "Archived firmware and a CV-supported project description; no performance benchmarks are available."
+  ],
+  "did": [
+   "Arduino firmware, local web control, and device-state handling."
+  ],
+  "didp": [],
+  "system": [
+   "Handled HTTP commands and mapped them to hardware output states."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "Archived firmware and a CV-supported project description; no performance benchmarks are available.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": ""
+ },
+ "sunrise-alarm-circuit": {
+  "title": "Sunrise wake-up alarm",
+  "eyebrow": "Embedded / Teaching project · Circuit simulation",
+  "intro": "A project-based electronics lesson using light and adjustable inputs to drive a transistor-switched buzzer response.",
+  "role": "Karem Waled designed and taught the practical experiment, explaining how the sensing and switching stages work together.",
+  "tech": [
+   "Photoresistor",
+   "Potentiometer",
+   "Transistor",
+   "Buzzer",
+   "Tinkercad"
+  ],
+  "context": "Teaching project · Circuit simulation",
+  "problem": [
+   "Teach a student how analog sensing, threshold adjustment, transistor switching, and an audible output form a complete circuit behavior."
+  ],
+  "approach": [
+   "Used a photoresistor as the environmental input and a potentiometer to make the threshold understandable and adjustable.",
+   "Connected the decision to a transistor-driven buzzer and demonstrated the circuit through simulation."
+  ],
+  "result": [
+   "A compact teaching build that turns component-level electronics into an explainable end-to-end system."
+  ],
+  "did": [
+   "Karem Waled designed and taught the practical experiment, explaining how the sensing and switching stages work together."
+  ],
+  "didp": [],
+  "system": [
+   "Used a photoresistor as the environmental input and a potentiometer to make the threshold understandable and adjustable.",
+   "Connected the decision to a transistor-driven buzzer and demonstrated the circuit through simulation."
+  ],
+  "sysp": [
+   "This page records the confirmed project scope, role, and available evidence. A step-by-step implementation record will be added only when original source files, engineering notes, or media can support it."
+  ],
+  "impl": [],
+  "evidence": [
+   "A compact teaching build that turns component-level electronics into an explainable end-to-end system.",
+   "Project evidence is retained in the portfolio archive."
+  ],
+  "limits": [
+   "Claims on this page are limited to the preserved source, media, and confirmed project history.",
+   "No unrecorded benchmark, production deployment, or subsystem ownership is implied."
+  ],
+  "sources": [
+   [
+    "Portfolio evidence",
+    "The available engineering record is documented on this page.",
+    ""
+   ]
+  ],
+  "gallery": [],
+  "credit": "",
+  "cover": "",
+  "repo": ""
+ }
+}
